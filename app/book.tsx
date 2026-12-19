@@ -89,6 +89,7 @@ export default function BookTableScreen() {
       <TextInput
         style={styles.input}
         placeholder="e.g. Ali Karimov"
+        placeholderTextColor={Colors.muted}
         value={name}
         onChangeText={setName}
       />
@@ -97,6 +98,7 @@ export default function BookTableScreen() {
       <TextInput
         style={styles.input}
         placeholder="+998 90 123 45 67"
+        placeholderTextColor={Colors.muted}
         keyboardType="phone-pad"
         value={phone}
         onChangeText={setPhone}
