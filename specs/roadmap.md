@@ -27,4 +27,11 @@ Phases are small: each one is a slice of the app that can be built, checked and 
 - [x] Cancel booking action updating status to `cancelled`
 - [x] Quick "+ New booking" button
 
+## Phase 6 — Fixes & Expo SDK upgrade
+- [x] Upgrade to Expo SDK 58 and add web support (`w` in `npx expo start`)
+- [x] Require name and phone on Book a table
+- [x] Pre-order without a table asks the guest to choose one first
+- [x] All our buttons ≥ 56 px, tab bar icons and readable labels
+- [x] No back arrow on Booking confirmed; unique confirmation codes
+
 Later (not planned yet): online payment, reviews, loyalty points, backend server.

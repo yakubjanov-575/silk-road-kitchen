@@ -84,14 +84,14 @@ const styles = StyleSheet.create({
   preOrder: { fontSize: 15, color: Colors.text, marginTop: 4, marginBottom: 8 },
   cancelBtn: {
     marginTop: 8,
-    height: 44,
-    borderRadius: 10,
-    borderWidth: 1.5,
+    height: Sizing.buttonHeight,
+    borderRadius: Sizing.radius,
+    borderWidth: 2,
     borderColor: Colors.danger,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  cancelBtnText: { fontSize: 16, fontWeight: '700', color: Colors.danger },
+  cancelBtnText: { fontSize: Sizing.buttonFontSize, fontWeight: '700', color: Colors.danger },
   primaryBtn: {
     position: 'absolute',
     left: 16,

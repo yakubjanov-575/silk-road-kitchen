@@ -3,8 +3,10 @@
 | Layer | Choice | Why |
 |---|---|---|
 | Language | TypeScript | Types catch mistakes early and match the UML class diagram cleanly |
-| Framework | React Native with **Expo** | One codebase for Android and iPhone (Aziza's requirement) |
+| Framework | React Native with **Expo SDK 58** (React Native 0.88, React 19) | One codebase for Android and iPhone (Aziza's requirement); SDK 58 is what the Expo Go app from the store opens |
 | Navigation | Expo Router (file-based, tabs + stack) | Standard navigation included in Expo |
+| Icons | `@expo/vector-icons` (Ionicons) | Expo's own icon set, used for the tab bar |
+| Web | `react-native-web`, `react-dom`, `@expo/metro-runtime` | Lets us press `w` to test the app in a browser |
 | Data | Mock data in `data/mockData.ts`, no server yet | Keeps MVP simple for a first-year project; easy to replace with an API later |
 | Saving bookings | React Context + AsyncStorage-ready structure | Simple in-memory state with clean persistence hook; persists during session |
 | Styling | React Native `StyleSheet` | Zero extra dependencies; warm Silk Road palette (terracotta `#9A3412`, cream `#FFFBEB`, charcoal `#1F2937`), buttons ≥ 56 px tall, 18 pt text |
@@ -22,6 +24,7 @@ Follows `docs/uml/class-diagram.png`:
 ## Running the app
 - `npm install`
 - `npx expo start`, then scan the QR code with Expo Go or press `w` for web.
+- Add or update Expo packages with `npx expo install <package>` (not plain `npm install`), so versions match the SDK.
 
 ## What we are not using
 - No backend server or cloud database in v1

@@ -15,6 +15,7 @@ export default function PreOrderScreen() {
 
   const total = computePreOrderTotal(cart);
   const startCooking = computeKitchenStartTime(draftBooking.time, cart);
+  const hasTable = draftBooking.table !== null;
 
   const handleConfirm = () => {
     const created = confirmCurrentBooking();
@@ -25,14 +26,23 @@ export default function PreOrderScreen() {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 32 }}>
-      <View style={styles.summaryBox}>
-        <Text style={styles.summaryTitle}>
-          Table #{draftBooking.table?.number ?? '—'} · {draftBooking.date} · {draftBooking.time}
-        </Text>
-        <Text style={styles.summarySub}>
-          {draftBooking.guests} guests · Kitchen starts cooking at {startCooking}
-        </Text>
-      </View>
+      {hasTable ? (
+        <View style={styles.summaryBox}>
+          <Text style={styles.summaryTitle}>
+            Table #{draftBooking.table?.number} · {draftBooking.date} · {draftBooking.time}
+          </Text>
+          <Text style={styles.summarySub}>
+            {draftBooking.guests} guests · Kitchen starts cooking at {startCooking}
+          </Text>
+        </View>
+      ) : (
+        <View style={styles.summaryBox}>
+          <Text style={styles.summaryTitle}>No table chosen yet</Text>
+          <Text style={styles.summarySub}>
+            Choose a date, time and number of guests before you confirm.
+          </Text>
+        </View>
+      )}
 
       {cart.length === 0 ? (
         <Text style={styles.empty}>
@@ -44,9 +54,9 @@ export default function PreOrderScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.name}>{item.menuItem.name}</Text>
               <Text style={styles.meta}>
-                {formatUZS(item.menuItem.priceUZS)} × {item.quantity} ={' '}
-                {formatUZS(computeOrderSubtotal(item))}
+                {formatUZS(item.menuItem.priceUZS)} × {item.quantity}
               </Text>
+              <Text style={styles.subtotal}>{formatUZS(computeOrderSubtotal(item))}</Text>
             </View>
             <View style={styles.stepper}>
               <Pressable
@@ -79,9 +89,15 @@ export default function PreOrderScreen() {
         <Text style={styles.totalValue}>{formatUZS(total)}</Text>
       </View>
 
-      <Pressable style={styles.primaryBtn} onPress={handleConfirm}>
-        <Text style={styles.primaryBtnText}>Confirm booking</Text>
-      </Pressable>
+      {hasTable ? (
+        <Pressable style={styles.primaryBtn} onPress={handleConfirm}>
+          <Text style={styles.primaryBtnText}>Confirm booking</Text>
+        </Pressable>
+      ) : (
+        <Pressable style={styles.primaryBtn} onPress={() => router.push('/book')}>
+          <Text style={styles.primaryBtnText}>Choose a table first</Text>
+        </Pressable>
+      )}
     </ScrollView>
   );
 }
@@ -109,17 +125,18 @@ const styles = StyleSheet.create({
   },
   name: { fontSize: 17, fontWeight: '700', color: Colors.text },
   meta: { fontSize: 14, color: Colors.muted, marginTop: 3 },
+  subtotal: { fontSize: 16, fontWeight: '700', color: Colors.primary, marginTop: 2 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   stepBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 8,
-    borderWidth: 1.5,
+    width: Sizing.buttonHeight,
+    height: Sizing.buttonHeight,
+    borderRadius: 10,
+    borderWidth: 2,
     borderColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepText: { fontSize: 20, fontWeight: '700', color: Colors.primary },
+  stepText: { fontSize: 24, fontWeight: '700', color: Colors.primary },
   qty: { fontSize: 17, fontWeight: '700', minWidth: 18, textAlign: 'center' },
   secondaryBtn: {
     height: Sizing.buttonHeight,
