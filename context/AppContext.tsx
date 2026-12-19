@@ -65,8 +65,13 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const confirmCurrentBooking = (): Booking | null => {
     if (!draftBooking.table) return null;
+    // Make sure the confirmation code is not already used by another booking.
+    let code = generateBookingCode();
+    while (bookings.some((b) => b.id === code)) {
+      code = generateBookingCode();
+    }
     const newBooking: Booking = {
-      id: generateBookingCode(),
+      id: code,
       customer: draftBooking.customer,
       table: draftBooking.table,
       date: draftBooking.date,

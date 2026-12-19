@@ -78,8 +78,8 @@ const styles = StyleSheet.create({
   qtyLabel: { fontSize: 18, fontWeight: '700', color: Colors.text },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   stepBtn: {
-    width: 48,
-    height: 48,
+    width: Sizing.buttonHeight,
+    height: Sizing.buttonHeight,
     borderRadius: 10,
     borderWidth: 2,
     borderColor: Colors.primary,

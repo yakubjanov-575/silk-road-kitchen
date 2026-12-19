@@ -17,8 +17,21 @@ export default function BookTableScreen() {
   const [phone, setPhone] = useState(draftBooking.customer.phone);
   const [altTimes, setAltTimes] = useState<string[]>([]);
   const [message, setMessage] = useState('');
+  const [formError, setFormError] = useState('');
 
   const handleCheck = () => {
+    // The kitchen and the manager need a real name and phone number.
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (name.trim().length < 2) {
+      setFormError('Please enter your name.');
+      return;
+    }
+    if (phoneDigits.length < 9) {
+      setFormError('Please enter your phone number, e.g. +998 90 123 45 67.');
+      return;
+    }
+    setFormError('');
+
     const table = findFreeTable(date, time, guests, bookings);
     if (!table) {
       const alts = suggestAlternativeTimes(date, time, guests, bookings);
@@ -34,8 +47,8 @@ export default function BookTableScreen() {
       guests,
       table,
       customer: {
-        name: name.trim() || 'Guest',
-        phone: phone.trim() || '+998 90 000 00 00',
+        name: name.trim(),
+        phone: phone.trim(),
       },
     });
     router.push('/pre-order');
@@ -89,13 +102,23 @@ export default function BookTableScreen() {
         onChangeText={setPhone}
       />
 
+      {formError !== '' && (
+        <View style={styles.alert}>
+          <Text style={styles.alertText}>{formError}</Text>
+        </View>
+      )}
+
       {message !== '' && (
         <View style={styles.alert}>
           <Text style={styles.alertText}>{message}</Text>
           <View style={styles.row}>
             {altTimes.map((t) => (
-              <Pressable key={t} style={styles.pill} onPress={() => setTime(t)}>
-                <Text style={styles.pillText}>{t}</Text>
+              <Pressable
+                key={t}
+                style={[styles.pill, time === t && styles.pillActive]}
+                onPress={() => setTime(t)}
+              >
+                <Text style={[styles.pillText, time === t && styles.pillTextActive]}>{t}</Text>
               </Pressable>
             ))}
           </View>
@@ -115,7 +138,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   pill: {
     paddingHorizontal: 14,
-    paddingVertical: 12,
+    minHeight: Sizing.buttonHeight,
+    justifyContent: 'center',
     borderRadius: 10,
     backgroundColor: Colors.card,
     borderWidth: 1.5,
@@ -126,8 +150,8 @@ const styles = StyleSheet.create({
   pillTextActive: { color: '#FFFFFF' },
   guestRow: { flexDirection: 'row', alignItems: 'center', gap: 20 },
   stepBtn: {
-    width: 48,
-    height: 48,
+    width: Sizing.buttonHeight,
+    height: Sizing.buttonHeight,
     borderRadius: 10,
     borderWidth: 2,
     borderColor: Colors.primary,
@@ -138,13 +162,13 @@ const styles = StyleSheet.create({
   stepText: { fontSize: 24, fontWeight: '700', color: Colors.primary },
   guestVal: { fontSize: 19, fontWeight: '700', color: Colors.text },
   input: {
-    height: 52,
+    height: Sizing.buttonHeight,
     borderRadius: 10,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: Colors.card,
     paddingHorizontal: 14,
-    fontSize: 16,
+    fontSize: Sizing.buttonFontSize,
   },
   alert: {
     marginTop: 16,
